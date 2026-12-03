@@ -10,7 +10,14 @@ ds_dependencies()
 A list of htmltools htmlDependency objects
 }
 \description{
-Returns the HTML dependencies required for Designsystemet components.
+Returns the HTML dependencies required for Designsystemet components: the
+component CSS, the web components and the Shiny input bindings. Every
+\verb{ds_*()} component attaches these.
+}
+\details{
+The theme (colour scales, typography and size tokens) is not included: it
+is loaded by \code{\link[=use_designsystemet]{use_designsystemet()}}, so that it can be swapped for a custom
+theme.
 }
 \examples{
 ds_dependencies()

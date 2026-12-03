@@ -1,0 +1,28 @@
+{
+  "output": [
+    {
+      "type": "design-tokens",
+      "dir": "design-tokens",
+      "cleanDir": true
+    },
+    {
+      "type": "css",
+      "dir": "design-tokens-build"
+    },
+    {
+      "type": "types",
+      "dir": "design-tokens-build"
+    }
+  ],
+  "themes": {
+    "pink": {
+      "colors": {
+        "pink": "#d6336c",
+        "plum": "#7b2cbf",
+        "neutral": "#6e5a64"
+      },
+      "borderRadius": 8,
+      "typography": { "fontFamily": "Inter" }
+    }
+  }
+}
