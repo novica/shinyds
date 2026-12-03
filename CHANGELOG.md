@@ -1,3 +1,10 @@
+## [0.7.4](https://github.com/novica/shinyds/compare/v0.7.3...v0.7.4) (2026-12-03)
+
+
+### Bug fixes
+
+* update Designsystemet to 1.24.1 ([#90](https://github.com/novica/shinyds/issues/90)) ([6c7cbcd](https://github.com/novica/shinyds/commit/6c7cbcd3c26d9470405fcb5b75f91ae691afd69d))
+
 ## [0.7.3](https://github.com/novica/shinyds/compare/v0.7.2...v0.7.3) (2026-11-19)
 
 
