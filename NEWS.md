@@ -1,3 +1,9 @@
+# shinyds 0.7.4
+
+## Bug fixes
+
+* update Designsystemet to 1.24.1 ([#90](https://github.com/novica/shinyds/issues/90)) ([6c7cbcd](https://github.com/novica/shinyds/commit/6c7cbcd3c26d9470405fcb5b75f91ae691afd69d))
+
 # shinyds 0.7.3
 
 ## Bug fixes
