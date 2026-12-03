@@ -13,8 +13,10 @@ ds_theme(
 )
 }
 \arguments{
-\item{color}{Global color context. One of \code{"default"}, \code{"brand1"},
-\code{"brand2"}, \code{"neutral"}, \code{"success"}, \code{"warning"}, \code{"danger"}, \code{"info"}.
+\item{color}{Global color context: a colour name defined in the theme. For
+the bundled default theme one of \code{"accent"}, \code{"brand1"}, \code{"brand2"},
+\code{"neutral"}, \code{"success"}, \code{"warning"}, \code{"danger"}, \code{"info"}; for a custom
+theme (see \code{\link[=use_designsystemet]{use_designsystemet()}}) the names in its config.
 Sets \code{data-color} on \verb{<html>}.}
 
 \item{font_size}{Base font size as a CSS value (e.g. \code{"16px"}, \code{"1rem"}).
