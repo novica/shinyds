@@ -74,11 +74,16 @@ change, it must be triggered from both places, not just `setValue()`.
 
 ### CSS/JS assets (`inst/www/`)
 
-- `css/designsystemet.min.css` — combined theme + component CSS from the upstream build
+- `css/theme.css` — default theme (colour scales, typography, size tokens) from the upstream build
+- `css/designsystemet.min.css` — component CSS from the upstream build
 - `js/designsystemet-web.umd.js` — UMD bundle of web components (must be UMD, not ESM — ESM bare specifiers don't work in browsers without a bundler)
 - `js/ds-bindings.js` — hand-written Shiny bindings
 
-`ds_dependencies()` loads all three. `use_designsystemet()` additionally sets
+`ds_dependencies()` loads the component CSS and both JS files; every component attaches it.
+The theme is loaded only by `use_designsystemet()`: `theme.css` by default, or a custom theme CSS
+file in the app's `www/` folder passed by URL as `theme =` (an href dependency; Shiny serves it),
+which replaces the default (never attach the theme from a component, or
+the default would stack under a custom one). `use_designsystemet()` also sets
 `data-color-scheme` on `<html>`, which is required to activate CSS custom property tokens.
 
 ### CSS class contract
@@ -184,10 +189,11 @@ is no code generator. The short version:
 3. Read the upstream release notes (css and web changelogs) for every version since the bundled one
    and update affected wrappers by hand — markup changes (e.g. AvatarStack `<div>` → `<ul>`/`<li>`
    in 1.21.0), new components/attributes, deprecations
-4. Bump the version strings in `R/ds-dependencies.R`, the README badge, and the "Current bundled
+4. Bump `.ds_version` in `R/ds-dependencies.R`, the README badge, and the "Current bundled
    version" line in `UPDATING.md`. Do not touch `Version:` in `DESCRIPTION` (release-please owns it)
 5. Rebuild and re-run `devtools::test()` / `NOT_CRAN=true devtools::test()` / `devtools::check()`,
-   and smoke-test all three example apps (`examples/basic`, `examples/faithful`, `examples/showcase`)
+   and smoke-test all four example apps (`examples/basic`, `examples/faithful`, `examples/showcase`,
+   `examples/custom-theme`)
    with shinytest2 screenshots — visually confirm styling didn't regress, and check
    `app$get_logs()` for console errors.
 

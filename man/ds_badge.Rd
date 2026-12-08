@@ -17,10 +17,12 @@ ds_badge(
 \item{count}{Numeric or character value shown inside the badge circle.
 Pass \code{NULL} for a plain dot.}
 
-\item{color}{Color context: one of \code{"info"}, \code{"success"},
+\item{color}{Color context: a colour name defined in the theme. For the
+bundled default theme one of \code{"info"}, \code{"success"},
 \code{"warning"}, \code{"danger"}, \code{"accent"}, \code{"neutral"},
-\code{"brand1"}, \code{"brand2"}.  Maps to the DS \code{data-color}
-attribute.}
+\code{"brand1"}, \code{"brand2"}; for a custom theme (see
+\code{\link{use_designsystemet}}) the names in its config.  Maps to the DS
+\code{data-color} attribute.}
 
 \item{variant}{Structural variant: \code{"tinted"} for a muted background.
 Colour variants belong in \code{color}, not here.}

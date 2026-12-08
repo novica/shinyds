@@ -4,7 +4,7 @@ When a new Designsystemet version is released there are two paths:
 
 - **Automated** — the GitHub Action `.github/workflows/update-components.yml` checks
   weekly (Mondays) for a new upstream release. When it finds one it builds upstream, copies the
-  assets, bumps the version strings (steps 1, 2 and 4 below) and opens a PR whose
+  assets, regenerates the demo theme, bumps the version strings (steps 1, 2 and 4 below) and opens a PR whose
   description contains the release notes of every version since the bundled one.
   You then do step 3 on the PR branch: read the notes, fix affected wrappers, push.
   It can also be run manually from the Actions tab (blank version = latest release).
@@ -31,10 +31,12 @@ pnpm build
 ```bash
 # From the shinyds package root:
 
-# Theme must be prepended — since 1.15.0 it lives in a separate file.
-cat ../designsystemet/packages/css/dist/theme/designsystemet.css \
-    ../designsystemet/packages/css/dist/src/index.css \
-    > inst/www/css/designsystemet.min.css
+# Theme and component CSS are copied as two files: use_designsystemet()
+# loads theme.css, or a custom theme instead of it.
+cp ../designsystemet/packages/css/dist/theme/designsystemet.css \
+   inst/www/css/theme.css
+cp ../designsystemet/packages/css/dist/src/index.css \
+   inst/www/css/designsystemet.min.css
 
 cp ../designsystemet/packages/web/dist/umd/index.js \
    inst/www/js/designsystemet-web.umd.js
@@ -60,8 +62,22 @@ All wrappers are hand-written; there is no code generator.
 
 ### 4. Bump version strings
 
-In **`R/ds-dependencies.R`**, update both `version = "..."` strings in the
-`htmlDependency()` calls to match the new Designsystemet version.
+In **`R/ds-dependencies.R`**, update `.ds_version` to match the new
+Designsystemet version.
+
+Regenerate the demo theme `inst/examples/custom-theme/www/pink.css` with the
+matching CLI version (the workflow does this), since token changes land in
+generated themes too:
+
+```bash
+cd inst/examples/custom-theme
+npx -y @digdir/designsystemet@<new-version> --config designsystemet.config.json -y
+mv design-tokens-build/pink.css www/pink.css
+rm -rf design-tokens design-tokens-build
+```
+
+The CLI may migrate `designsystemet.config.json` to a newer schema; keep the
+migrated file.
 
 In **`README.md`**, update the Designsystemet version badge, and update
 "Current bundled version" at the top of this file.
@@ -83,6 +99,7 @@ devtools::check()
 shiny::runApp(system.file("examples/basic",    package = "shinyds"))
 shiny::runApp(system.file("examples/faithful", package = "shinyds"))
 shiny::runApp(system.file("examples/showcase", package = "shinyds"))
+shiny::runApp(system.file("examples/custom-theme", package = "shinyds"))
 ```
 
 Verify components render correctly and Shiny inputs report values.
@@ -93,15 +110,18 @@ Verify components render correctly and Shiny inputs report values.
 
 | What | Where |
 |---|---|
-| CSS asset | `inst/www/css/designsystemet.min.css` |
+| Component CSS | `inst/www/css/designsystemet.min.css` |
+| Default theme CSS | `inst/www/css/theme.css` |
+| Demo custom theme | `inst/examples/custom-theme/www/pink.css` |
 | JS (UMD) asset | `inst/www/js/designsystemet-web.umd.js` |
 | Shiny bindings | `inst/www/js/ds-bindings.js` |
 | R wrappers | `R/` |
 
 ## Troubleshooting
 
-**Components not styled** — check that `inst/www/css/designsystemet.min.css` was
-copied and that `ds_dependencies()` path is correct.
+**Components not styled** — check that both `inst/www/css/theme.css` and
+`inst/www/css/designsystemet.min.css` were copied and that `ds_dependencies()`
+path is correct.
 
 **Web components not working** — ensure the UMD bundle was used, not the ESM build.
 Check the browser console for JS errors. Verify `ds-shiny-input` class is on the

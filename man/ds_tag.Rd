@@ -9,10 +9,12 @@ ds_tag(..., color = NULL, variant = NULL, size = NULL, class = NULL)
 \arguments{
 \item{...}{Tag content (text or child elements).}
 
-\item{color}{Color context: one of \code{"info"}, \code{"success"},
+\item{color}{Color context: a colour name defined in the theme. For the
+bundled default theme one of \code{"info"}, \code{"success"},
 \code{"warning"}, \code{"danger"}, \code{"accent"}, \code{"neutral"},
-\code{"brand1"}, \code{"brand2"}.  Maps to the DS \code{data-color}
-attribute.}
+\code{"brand1"}, \code{"brand2"}; for a custom theme (see
+\code{\link{use_designsystemet}}) the names in its config.  Maps to the DS
+\code{data-color} attribute.}
 
 \item{variant}{Structural variant: \code{"outline"} adds a subtle border.}
 

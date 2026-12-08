@@ -96,8 +96,61 @@ Pass arbitrary Designsystemet CSS token overrides via `...`:
 ds_theme(`--ds-border-width-focus` = "3px")
 ```
 
-Available color contexts: `"default"`, `"brand1"`, `"brand2"`, `"neutral"`, `"success"`,
-`"warning"`, `"danger"`, `"info"`.
+Available color contexts in the default theme: `"accent"`, `"brand1"`, `"brand2"`,
+`"neutral"`, `"success"`, `"warning"`, `"danger"`, `"info"`.
+
+### Custom themes
+
+`ds_theme()` overrides individual tokens; it can't replace the generated colour scales. For
+your organisation's own colours, use a theme generated with Designsystemet
+([own theme](https://designsystemet.no/en/fundamentals/start-here/own-theme)). The theme is a
+single CSS file, usually made by a designer in the Theme Builder and handed to you; the app needs
+only that file.
+
+1. Put the theme CSS file in your app's `www/` folder, like any other static file:
+
+   ```
+   my-app/
+   ├── app.R
+   └── www/
+       └── my-theme.css
+   ```
+
+2. Pass its path within `www/` to `use_designsystemet()` (`"my-theme.css"`, not
+   `"www/my-theme.css"`, as with `tags$link()` or `tags$img()`):
+
+```{r}
+#| eval: false
+ui <- bslib::page_fluid(
+  use_designsystemet(theme = "my-theme.css"),
+  ds_button("Save", inputId = "save", `data-color` = "brand")
+)
+```
+
+The custom theme replaces the default theme instead of being layered on top of it. The colour
+names for `color` arguments and `ds_theme(color = ...)` are the ones the theme defines (here a
+colour called `"brand"`; ask your designer, or look for `[data-color="..."]` in the CSS file);
+the first one is the default colour. The default names
+(`"accent"`, `"brand1"`, `"brand2"`) are no longer available.
+
+A full URL (`"https://..."`) also works, for a theme hosted elsewhere. In a
+[golem](https://thinkr-open.github.io/golem/) app, which serves `inst/app/www` under `www/`, use
+`theme = "www/my-theme.css"`.
+
+If the theme doesn't load (components keep the default colours, or none), check the browser
+console for a 404 on the theme file: the URL is not checked in R.
+
+If you make the theme yourself: build it in the Theme Builder, save `designsystemet.config.json`,
+run `npx @digdir/designsystemet --config designsystemet.config.json`, and copy
+`design-tokens-build/<theme-name>.css` to `www/`. The config is only needed to regenerate the
+theme; keep it wherever your design files live, not in the app.
+
+The package ships a demo theme with two colours, `"pink"` and `"plum"`:
+
+```{r}
+#| eval: false
+shiny::runApp(system.file("examples/custom-theme", package = "shinyds"))
+```
 
 ## Form controls
 
