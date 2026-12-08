@@ -3,8 +3,11 @@
 #
 # www/pink.css is a demo theme generated with the Designsystemet CLI from
 # designsystemet.config.json in this folder:
-#   npx @digdir/designsystemet@1.24.0 --config designsystemet.config.json
-# (output: design-tokens-build/pink.css, moved to www/). It defines two
+#   npx -y @digdir/designsystemet@<bundled version> \
+#     --config designsystemet.config.json -y
+# (output: design-tokens-build/pink.css, moved to www/). Use the CLI version
+# that matches the bundled CSS; the update workflow does this, see
+# UPDATING.md. It defines two
 # colours, "pink" (the default colour) and "plum", which replace the default
 # theme's "accent", "brand1" and "brand2".
 #

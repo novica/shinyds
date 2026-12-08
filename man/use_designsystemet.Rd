@@ -15,7 +15,8 @@ activates Designsystemet's CSS custom property tokens.}
 or \code{NULL} (the default) for the bundled default theme. A relative URL is
 resolved against the app's \verb{www/} folder (\code{"my-theme.css"} for
 \code{www/my-theme.css}, not \code{"www/my-theme.css"}); a full URL such as
-\code{"https://..."} also works. In a golem app, which serves \code{inst/app/www}
+\code{"https://..."} also works. The URL is used as given, query string
+included (e.g. \code{"my-theme.css?v=2"} to bust the browser cache). In a golem app, which serves \code{inst/app/www}
 under \verb{www/}, use \code{"www/my-theme.css"}. A wrong URL is not reported in R:
 the page renders without the theme and the browser console shows a 404.
 A custom theme replaces the default one; it is not layered on top of it.}

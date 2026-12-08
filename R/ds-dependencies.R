@@ -83,7 +83,8 @@ ds_dependencies <- function() {
 #'   or `NULL` (the default) for the bundled default theme. A relative URL is
 #'   resolved against the app's `www/` folder (`"my-theme.css"` for
 #'   `www/my-theme.css`, not `"www/my-theme.css"`); a full URL such as
-#'   `"https://..."` also works. In a golem app, which serves `inst/app/www`
+#'   `"https://..."` also works. The URL is used as given, query string
+#'   included (e.g. `"my-theme.css?v=2"` to bust the browser cache). In a golem app, which serves `inst/app/www`
 #'   under `www/`, use `"www/my-theme.css"`. A wrong URL is not reported in R:
 #'   the page renders without the theme and the browser console shows a 404.
 #'   A custom theme replaces the default one; it is not layered on top of it.
@@ -138,15 +139,15 @@ use_designsystemet <- function(color_scheme = "light", theme = NULL) {
     stop("`theme` must be NULL or the URL of a CSS file.", call. = FALSE)
   }
 
-  # Split into directory and file name. A bare file name gets "." rather than
-  # "", which htmltools would turn into a root-relative "/file.css" that
-  # breaks apps served under a path prefix.
-  has_dir <- grepl("/", theme, fixed = TRUE)
+  # The <link> goes in `head` rather than `stylesheet`: htmltools URL-encodes
+  # stylesheet names, which would break a query string or fragment
+  # ("theme.css?v=2" -> "theme.css%3Fv%3D2"). The URL is used as given, so a
+  # relative one stays relative and works under a path prefix.
   htmltools::htmlDependency(
     name = "designsystemet-theme-custom",
     version = .ds_version,
-    src = c(href = if (has_dir) sub("/[^/]*$", "", theme) else "."),
-    stylesheet = sub(".*/", "", theme)
+    src = c(href = ""),
+    head = format(htmltools::tags$link(rel = "stylesheet", href = theme))
   )
 }
 

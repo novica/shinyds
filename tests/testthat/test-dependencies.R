@@ -60,7 +60,7 @@ theme_links <- function(theme) {
 test_that("a custom theme replaces the default theme", {
   links <- theme_links("pink.css")
 
-  expect_true('href="./pink.css"' %in% links)
+  expect_true('href="pink.css"' %in% links)
   expect_false(any(grepl("theme.css", links, fixed = TRUE)))
   expect_true(any(grepl("designsystemet.min.css", links, fixed = TRUE)))
 })
@@ -71,6 +71,14 @@ test_that("custom theme URLs keep their folder and stay relative", {
     'href="https://cdn.example.org/t/theme.css"' %in%
       theme_links("https://cdn.example.org/t/theme.css")
   )
+})
+
+test_that("custom theme URLs keep a query string and fragment", {
+  expect_true(
+    'href="https://cdn.example.org/theme.css?v=2"' %in%
+      theme_links("https://cdn.example.org/theme.css?v=2")
+  )
+  expect_true('href="pink.css#x"' %in% theme_links("pink.css#x"))
 })
 
 test_that("use_designsystemet rejects an invalid theme", {

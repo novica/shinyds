@@ -32,10 +32,12 @@ ds_divider <- function(class = NULL) {
 #'
 #' @param count Numeric or character value shown inside the badge circle.
 #'   Pass \code{NULL} for a plain dot.
-#' @param color Color context: one of \code{"info"}, \code{"success"},
+#' @param color Color context: a colour name defined in the theme. For the
+#'   bundled default theme one of \code{"info"}, \code{"success"},
 #'   \code{"warning"}, \code{"danger"}, \code{"accent"}, \code{"neutral"},
-#'   \code{"brand1"}, \code{"brand2"}.  Maps to the DS \code{data-color}
-#'   attribute.
+#'   \code{"brand1"}, \code{"brand2"}; for a custom theme (see
+#'   \code{\link{use_designsystemet}}) the names in its config.  Maps to the DS
+#'   \code{data-color} attribute.
 #' @param variant Structural variant: \code{"tinted"} for a muted background.
 #'   Colour variants belong in \code{color}, not here.
 #' @param size Size variant (\code{"sm"}, \code{"md"}, \code{"lg"}).
@@ -124,10 +126,12 @@ ds_badge_position <- function(
 #' \code{\link{ds_badge}}.
 #'
 #' @param ... Tag content (text or child elements).
-#' @param color Color context: one of \code{"info"}, \code{"success"},
+#' @param color Color context: a colour name defined in the theme. For the
+#'   bundled default theme one of \code{"info"}, \code{"success"},
 #'   \code{"warning"}, \code{"danger"}, \code{"accent"}, \code{"neutral"},
-#'   \code{"brand1"}, \code{"brand2"}.  Maps to the DS \code{data-color}
-#'   attribute.
+#'   \code{"brand1"}, \code{"brand2"}; for a custom theme (see
+#'   \code{\link{use_designsystemet}}) the names in its config.  Maps to the DS
+#'   \code{data-color} attribute.
 #' @param variant Structural variant: \code{"outline"} adds a subtle border.
 #' @param size Size variant (\code{"sm"}, \code{"md"}, \code{"lg"}).
 #' @param class Additional CSS classes.
