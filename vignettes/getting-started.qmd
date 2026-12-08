@@ -141,8 +141,9 @@ If the theme doesn't load (components keep the default colours, or none), check 
 console for a 404 on the theme file: the URL is not checked in R.
 
 If you make the theme yourself: build it in the Theme Builder, save `designsystemet.config.json`,
-run `npx @digdir/designsystemet --config designsystemet.config.json`, and copy
-`design-tokens-build/<theme-name>.css` to `www/`. The config is only needed to regenerate the
+run `npx @digdir/designsystemet@<version> --config designsystemet.config.json`, where
+`<version>` is the Designsystemet version bundled with your installed shinyds, and copy `design-tokens-build/<theme-name>.css` to `www/`.
+A newer CLI can generate tokens that the bundled component CSS doesn't match. The config is only needed to regenerate the
 theme; keep it wherever your design files live, not in the app.
 
 The package ships a demo theme with two colours, `"pink"` and `"plum"`:
