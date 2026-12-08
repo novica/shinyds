@@ -1,5 +1,5 @@
 # Bundled Designsystemet version (CSS, theme and web components).
-.ds_version <- "1.24.1"
+.ds_version <- "1.25.0"
 
 #' Designsystemet Dependencies
 #'
