@@ -1,3 +1,20 @@
+## [0.8.0](https://github.com/novica/shinyds/compare/v0.7.3...v0.8.0) (2026-12-12)
+
+
+### New features
+
+* support custom themes in use_designsystemet ([#91](https://github.com/novica/shinyds/issues/91)) ([2e032b5](https://github.com/novica/shinyds/commit/2e032b5f539e81e8202cb882a99be311933daa1f))
+
+
+### Bug fixes
+
+* update Designsystemet to 1.24.1 ([#90](https://github.com/novica/shinyds/issues/90)) ([6c7cbcd](https://github.com/novica/shinyds/commit/6c7cbcd3c26d9470405fcb5b75f91ae691afd69d))
+
+
+### Documentation
+
+* pin the CLI version for custom themes ([#95](https://github.com/novica/shinyds/issues/95)) ([57b2f6e](https://github.com/novica/shinyds/commit/57b2f6ec5798b406348328f83287ffad8cf5f182))
+
 ## [0.7.3](https://github.com/novica/shinyds/compare/v0.7.2...v0.7.3) (2026-11-19)
 
 
