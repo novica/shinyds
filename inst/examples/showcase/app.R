@@ -382,26 +382,54 @@ ui <- bslib::page_fluid(
                 ),
                 ds_toggle_group(
                   "view_mode",
+                  label = "View mode",
                   tags$button(
                     class = "ds-button",
-                    `data-variant` = "secondary",
-                    `aria-pressed` = "true",
+                    `data-variant` = "tertiary",
+                    `aria-checked` = "true",
                     value = "list",
                     "List"
                   ),
                   tags$button(
                     class = "ds-button",
-                    `data-variant` = "secondary",
-                    `aria-pressed` = "false",
+                    `data-variant` = "tertiary",
+                    `aria-checked` = "false",
                     value = "grid",
                     "Grid"
                   ),
                   tags$button(
                     class = "ds-button",
-                    `data-variant` = "secondary",
-                    `aria-pressed` = "false",
+                    `data-variant` = "tertiary",
+                    `aria-checked` = "false",
                     value = "map",
                     "Map"
+                  )
+                ),
+                ds_paragraph(
+                  style = "margin-top:1rem;",
+                  'With variant = "secondary", the group is tinted and the selected button is raised.'
+                ),
+                ds_toggle_group(
+                  "sort_order",
+                  label = "Sort order",
+                  variant = "secondary",
+                  tags$button(
+                    class = "ds-button",
+                    `aria-checked` = "true",
+                    value = "newest",
+                    "Newest"
+                  ),
+                  tags$button(
+                    class = "ds-button",
+                    `aria-checked` = "false",
+                    value = "oldest",
+                    "Oldest"
+                  ),
+                  tags$button(
+                    class = "ds-button",
+                    `aria-checked` = "false",
+                    value = "name",
+                    "Name"
                   )
                 )
               )
@@ -1098,7 +1126,8 @@ server <- function(input, output, session) {
           notif_push = input$notif_push,
           country = input$sel_country
         ),
-        view_mode = input$view_mode
+        view_mode = input$view_mode,
+        sort_order = input$sort_order
       ),
       layout = list(
         pagination = input$page_nav

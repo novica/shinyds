@@ -185,10 +185,26 @@ ds_search <- function(
 
 #' Toggle Group Component
 #'
-#' Create a toggle button group using Designsystemet styles.
+#' Create a toggle button group using Designsystemet styles. One button is
+#' selected at a time; the input value is the selected button's `value`
+#' attribute (or its text).
+#'
+#' Give each button `class = "ds-button"` and `data-variant = "tertiary"`, and
+#' mark the initially selected button with `aria-checked = "true"` and the
+#' others with `aria-checked = "false"`; the selected button is then filled.
+#' With `variant = "secondary"` the group gets a tinted background and the
+#' selected button is shown as a light raised segment instead; the buttons'
+#' own `data-variant` then has no effect. The group gets
+#' `focusgroup = "radiogroup"`, so the Designsystemet web bundle gives it radio
+#' semantics and arrow-key navigation. `aria-pressed` on the buttons is still
+#' accepted and converted to `aria-checked`.
 #'
 #' @param inputId The input slot for Shiny reactivity
 #' @param ... Toggle buttons
+#' @param label Accessible name for the group, read by screen readers
+#'   (`aria-label`)
+#' @param variant Group style: `NULL` (default, selected button filled) or
+#'   `"secondary"` (tinted group, selected button raised)
 #' @param size Size variant ("sm", "md", "lg")
 #' @param class Additional CSS classes
 #'
@@ -199,35 +215,52 @@ ds_search <- function(
 #' \dontrun{
 #' ds_toggle_group(
 #'   "view_mode",
-#'   tags$button(class = "ds-button", `data-variant` = "secondary",
-#'               `aria-pressed` = "true",  value = "list", "List"),
-#'   tags$button(class = "ds-button", `data-variant` = "secondary",
-#'               `aria-pressed` = "false", value = "grid", "Grid")
+#'   tags$button(class = "ds-button", `data-variant` = "tertiary",
+#'               `aria-checked` = "true", value = "list", "List"),
+#'   tags$button(class = "ds-button", `data-variant` = "tertiary",
+#'               `aria-checked` = "false", value = "grid", "Grid"),
+#'   label = "View mode"
 #' )
 #' }
-ds_toggle_group <- function(inputId, ..., size = NULL, class = NULL) {
+ds_toggle_group <- function(
+  inputId,
+  ...,
+  label = NULL,
+  variant = NULL,
+  size = NULL,
+  class = NULL
+) {
   tag <- htmltools::tag(
     "div",
     list(
       id = inputId,
       class = .ds_classes("ds-toggle-group", class),
       `data-size` = size,
-      role = "group",
+      `data-variant` = variant,
+      focusgroup = "radiogroup",
+      `aria-label` = label,
       ...
     )
   )
 
   # Reactivity via Shiny.setInputValue rather than InputBinding, because the
   # @digdir/designsystemet-web behaviour module also operates on this element
-  # and conflicts with binding-based approaches.
+  # and conflicts with binding-based approaches. The CSS marks the selected
+  # button with aria-checked, so convert any legacy aria-pressed first.
   script <- htmltools::tags$script(htmltools::HTML(sprintf(
     '$(document).one("shiny:sessioninitialized", function() {
-       var btn = document.querySelector("#%1$s [aria-pressed=\'true\']");
+       $("#%1$s button[aria-pressed]").each(function() {
+         if (!this.hasAttribute("aria-checked")) {
+           this.setAttribute("aria-checked", this.getAttribute("aria-pressed"));
+         }
+         this.removeAttribute("aria-pressed");
+       });
+       var btn = document.querySelector("#%1$s [aria-checked=\'true\']");
        if (btn) Shiny.setInputValue("%1$s", btn.value || btn.textContent.trim());
      });
      $(document).on("click", "#%1$s button", function() {
-       $("#%1$s button").attr("aria-pressed", "false");
-       $(this).attr("aria-pressed", "true");
+       $("#%1$s button").attr("aria-checked", "false");
+       $(this).attr("aria-checked", "true");
        Shiny.setInputValue("%1$s", this.value || this.textContent.trim());
      });',
     inputId

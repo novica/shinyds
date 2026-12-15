@@ -94,8 +94,26 @@ test_that("toggle group reports its pre-selected value on load", {
   withr::defer(app$stop())
   app$wait_for_idle()
 
-  # First button has aria-pressed="true" and value="list"
+  # First button has aria-checked="true" and value="list"
   expect_equal(app$get_value(input = "view_mode"), "list")
+})
+
+test_that("clicking a toggle button moves aria-checked and updates the value", {
+  app <- new_app("toggle-click")
+  withr::defer(app$stop())
+  app$wait_for_idle()
+
+  app$run_js(
+    'document.querySelector("#view_mode button[value=\'grid\']").click()'
+  )
+  app$wait_for_idle()
+
+  expect_equal(app$get_value(input = "view_mode"), "grid")
+  checked <- app$get_js(
+    'Array.from(document.querySelectorAll("#view_mode button"))
+       .map(b => b.getAttribute("aria-checked")).join(",")'
+  )
+  expect_equal(checked, "false,true,false")
 })
 
 test_that("chip group reports its pre-selected value on load", {
