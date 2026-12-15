@@ -106,33 +106,6 @@ Verify components render correctly and Shiny inputs report values.
 
 ---
 
-## Pending for v2
-
-Designsystemet v2 removes or changes markup that shinyds still uses
-(see <https://designsystemet.no/en/blog/v2-preparing>). Do these at the first
-asset bump whose CSS supports the replacement, or at v2 at the latest:
-
-- **Spinner**: `ds_spinner()` renders `<span class="ds-spinner">`. Move it to
-  `<progress class="ds-spinner">` once the bundled CSS styles that (1.25.0 does
-  not). Consider a `busy` argument on `ds_button()` for
-  `<button aria-busy="true">`, which the CSS already styles.
-- **Search**: the `.ds-search` wrapper is removed in v2
-  (<https://designsystemet.no/en/blog/search-is-being-removed-what-should-you-do>).
-  Rebuild `ds_search()` as an input with `type="search"` and
-  `enterkeyhint="search"`, optionally inside `ds_field()` with a label, keeping
-  its API and `input$id`.
-- **CLI**: v2 replaces the `--main-colors`, `--theme` and similar flags with a
-  config file. Update the custom theme docs when the pinned CLI version moves.
-- **Toggle group**: `ds_toggle_group()` already uses `focusgroup` and
-  `aria-checked`. The default look relies on `data-variant="tertiary"` on the
-  buttons; check that the v2 CSS still styles the selected button that way
-  (upstream React stops styling toggle items by `data-variant` in v2).
-- **Deprecation warnings**: the web bundle logs deprecated markup to the
-  console. At the last 1.x bump and at v2, check `app$get_logs()` of all
-  example apps and fix every warning.
-- **Changelog**: the blog post is a preview. Read the full v2 changelog
-  (<https://designsystemet.no/en/changelog>) for changes it leaves out.
-
 ## File locations
 
 | What | Where |
