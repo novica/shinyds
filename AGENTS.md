@@ -147,8 +147,8 @@ on the R side with `observeEvent()`:
 ```javascript
 // in the app or a tags$script() block
 document.querySelector('#my_toggle').addEventListener('click', function(e) {
-  var pressed = e.target.closest('[aria-pressed]');
-  if (pressed) Shiny.setInputValue('my_toggle', pressed.textContent.trim());
+  var btn = e.target.closest('button');
+  if (btn) Shiny.setInputValue('my_toggle', btn.value || btn.textContent.trim());
 });
 ```
 

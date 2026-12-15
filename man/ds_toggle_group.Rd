@@ -4,12 +4,25 @@
 \alias{ds_toggle_group}
 \title{Toggle Group Component}
 \usage{
-ds_toggle_group(inputId, ..., size = NULL, class = NULL)
+ds_toggle_group(
+  inputId,
+  ...,
+  label = NULL,
+  variant = NULL,
+  size = NULL,
+  class = NULL
+)
 }
 \arguments{
 \item{inputId}{The input slot for Shiny reactivity}
 
 \item{...}{Toggle buttons}
+
+\item{label}{Accessible name for the group, read by screen readers
+(\code{aria-label})}
+
+\item{variant}{Group style: \code{NULL} (default, selected button filled) or
+\code{"secondary"} (tinted group, selected button raised)}
 
 \item{size}{Size variant ("sm", "md", "lg")}
 
@@ -19,16 +32,30 @@ ds_toggle_group(inputId, ..., size = NULL, class = NULL)
 A Shiny tag object
 }
 \description{
-Create a toggle button group using Designsystemet styles.
+Create a toggle button group using Designsystemet styles. One button is
+selected at a time; the input value is the selected button's \code{value}
+attribute (or its text).
+}
+\details{
+Give each button \code{class = "ds-button"} and \code{data-variant = "tertiary"}, and
+mark the initially selected button with \code{aria-checked = "true"} and the
+others with \code{aria-checked = "false"}; the selected button is then filled.
+With \code{variant = "secondary"} the group gets a tinted background and the
+selected button is shown as a light raised segment instead; the buttons'
+own \code{data-variant} then has no effect. The group gets
+\code{focusgroup = "radiogroup"}, so the Designsystemet web bundle gives it radio
+semantics and arrow-key navigation. \code{aria-pressed} on the buttons is still
+accepted and converted to \code{aria-checked}.
 }
 \examples{
 \dontrun{
 ds_toggle_group(
   "view_mode",
-  tags$button(class = "ds-button", `data-variant` = "secondary",
-              `aria-pressed` = "true",  value = "list", "List"),
-  tags$button(class = "ds-button", `data-variant` = "secondary",
-              `aria-pressed` = "false", value = "grid", "Grid")
+  tags$button(class = "ds-button", `data-variant` = "tertiary",
+              `aria-checked` = "true", value = "list", "List"),
+  tags$button(class = "ds-button", `data-variant` = "tertiary",
+              `aria-checked` = "false", value = "grid", "Grid"),
+  label = "View mode"
 )
 }
 }

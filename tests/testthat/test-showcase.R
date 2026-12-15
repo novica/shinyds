@@ -233,6 +233,42 @@ test_that("ds_toggle_group returns a tagList containing div and script", {
   expect_match(html, "view_mode")
 })
 
+test_that("ds_toggle_group sets focusgroup, label and aria-checked handling", {
+  tg <- ds_toggle_group(
+    "view_mode",
+    shiny::tags$button(
+      class = "ds-button",
+      `aria-checked` = "true",
+      value = "list",
+      "List"
+    ),
+    label = "View mode"
+  )
+  div <- tg[[1]]
+  expect_equal(div$attribs$focusgroup, "radiogroup")
+  expect_equal(div$attribs$`aria-label`, "View mode")
+  expect_null(div$attribs$role)
+  html <- as.character(htmltools::tagList(tg))
+  expect_match(html, "aria-checked", fixed = TRUE)
+  # legacy aria-pressed buttons are converted on load
+  expect_match(html, 'removeAttribute("aria-pressed")', fixed = TRUE)
+})
+
+test_that("ds_toggle_group omits aria-label when no label is given", {
+  tg <- ds_toggle_group("view_mode", shiny::tags$button("List"))
+  expect_null(tg[[1]]$attribs$`aria-label`)
+  expect_null(tg[[1]]$attribs$`data-variant`)
+})
+
+test_that("ds_toggle_group sets data-variant on the group", {
+  tg <- ds_toggle_group(
+    "view_mode",
+    shiny::tags$button("List"),
+    variant = "secondary"
+  )
+  expect_equal(tg[[1]]$attribs$`data-variant`, "secondary")
+})
+
 # ── ds_combobox ─────────────────────────────────────────────────────────────
 
 test_that("ds_combobox creates a div with ds-combobox class", {
