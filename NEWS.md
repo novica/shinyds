@@ -1,3 +1,22 @@
+# shinyds 0.8.0
+
+## New features
+
+* support custom themes in use_designsystemet ([#91](https://github.com/novica/shinyds/issues/91)) ([2e032b5](https://github.com/novica/shinyds/commit/2e032b5f539e81e8202cb882a99be311933daa1f))
+* update Designsystemet to 1.25.0 ([#94](https://github.com/novica/shinyds/issues/94)) ([e462ff0](https://github.com/novica/shinyds/commit/e462ff023a8d5ca1c7adcf5e9aac7a1ccdb21dd3))
+* update Designsystemet to 1.26.0 ([#99](https://github.com/novica/shinyds/issues/99)) ([d1547de](https://github.com/novica/shinyds/commit/d1547de9cb75e0694668cba6b8236b7e5157999f))
+
+
+## Bug fixes
+
+* mark selected toggle button with aria-checked ([#98](https://github.com/novica/shinyds/issues/98)) ([7c517f9](https://github.com/novica/shinyds/commit/7c517f9c66ea552f10458fa01dee727878259daa))
+* update Designsystemet to 1.24.1 ([#90](https://github.com/novica/shinyds/issues/90)) ([6c7cbcd](https://github.com/novica/shinyds/commit/6c7cbcd3c26d9470405fcb5b75f91ae691afd69d))
+
+
+## Documentation
+
+* pin the CLI version for custom themes ([#95](https://github.com/novica/shinyds/issues/95)) ([57b2f6e](https://github.com/novica/shinyds/commit/57b2f6ec5798b406348328f83287ffad8cf5f182))
+
 # shinyds 0.7.3
 
 ## Bug fixes
