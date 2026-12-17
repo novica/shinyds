@@ -1,11 +1,12 @@
 ## R CMD check results
 
-This is a bugfix release that
-sync the package to the upstream
+This a release that adds a feature 
+for using custom themes and also
+syncs the package to the upstream
 library.
 
-Warnings for (possibly) invalid URLs
+Notes for (possibly) invalid URLs
 probably because automated check on
 those are not possible
 
-0 errors | 1 warning | 0 notes
+0 errors | 0 warning | 1 notes
