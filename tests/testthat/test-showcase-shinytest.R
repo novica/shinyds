@@ -98,6 +98,24 @@ test_that("toggle group reports its pre-selected value on load", {
   expect_equal(app$get_value(input = "view_mode"), "list")
 })
 
+test_that("toggle group exposes radio roles before any focus", {
+  app <- new_app("toggle-roles")
+  withr::defer(app$stop())
+  app$wait_for_idle()
+
+  # The focusgroup polyfill only adds roles on focus; they must be in the
+  # markup from the start.
+  expect_equal(
+    app$get_js('document.getElementById("view_mode").getAttribute("role")'),
+    "radiogroup"
+  )
+  roles <- app$get_js(
+    'Array.from(document.querySelectorAll("#view_mode button"))
+       .map(b => b.getAttribute("role")).join(",")'
+  )
+  expect_match(roles, "^radio(,radio)*$")
+})
+
 test_that("clicking a toggle button moves aria-checked and updates the value", {
   app <- new_app("toggle-click")
   withr::defer(app$stop())

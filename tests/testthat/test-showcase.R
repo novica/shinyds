@@ -247,11 +247,34 @@ test_that("ds_toggle_group sets focusgroup, label and aria-checked handling", {
   div <- tg[[1]]
   expect_equal(div$attribs$focusgroup, "radiogroup")
   expect_equal(div$attribs$`aria-label`, "View mode")
-  expect_null(div$attribs$role)
+  expect_equal(div$attribs$role, "radiogroup")
+  btn <- div$children[[1]]
+  expect_equal(btn$attribs$role, "radio")
+  expect_equal(btn$attribs$`aria-checked`, "true")
+})
+
+test_that("ds_toggle_group converts aria-pressed and defaults aria-checked", {
+  tg <- ds_toggle_group(
+    "view_mode",
+    shiny::tags$button(`aria-pressed` = "true", value = "list", "List"),
+    shiny::tags$button(`aria-pressed` = "false", value = "grid", "Grid"),
+    shiny::tags$button(value = "map", "Map"),
+    shiny::tags$button(role = "menuitemradio", value = "x", "X")
+  )
+  btns <- tg[[1]]$children
+  checked <- vapply(
+    btns,
+    function(b) htmltools::tagGetAttribute(b, "aria-checked"),
+    character(1)
+  )
+  expect_equal(checked, c("true", "false", "false", "false"))
+  for (b in btns) {
+    expect_null(htmltools::tagGetAttribute(b, "aria-pressed"))
+  }
+  # an existing role is kept
+  expect_equal(htmltools::tagGetAttribute(btns[[4]], "role"), "menuitemradio")
   html <- as.character(htmltools::tagList(tg))
-  expect_match(html, "aria-checked", fixed = TRUE)
-  # legacy aria-pressed buttons are converted on load
-  expect_match(html, 'removeAttribute("aria-pressed")', fixed = TRUE)
+  expect_no_match(html, "aria-pressed", fixed = TRUE)
 })
 
 test_that("ds_toggle_group omits aria-label when no label is given", {

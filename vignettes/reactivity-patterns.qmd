@@ -109,12 +109,13 @@ binding on the element. The server receives it via `input$id` and you react to i
 # UI
 ds_toggle_group(
   "view_mode",
-  tags$button(class = "ds-button", `data-variant` = "secondary",
-              `aria-pressed` = "true",  value = "list", "List"),
-  tags$button(class = "ds-button", `data-variant` = "secondary",
-              `aria-pressed` = "false", value = "grid", "Grid"),
-  tags$button(class = "ds-button", `data-variant` = "secondary",
-              `aria-pressed` = "false", value = "map",  "Map")
+  tags$button(class = "ds-button", `data-variant` = "tertiary",
+              `aria-checked` = "true",  value = "list", "List"),
+  tags$button(class = "ds-button", `data-variant` = "tertiary",
+              `aria-checked` = "false", value = "grid", "Grid"),
+  tags$button(class = "ds-button", `data-variant` = "tertiary",
+              `aria-checked` = "false", value = "map",  "Map"),
+  label = "View mode"
 )
 
 # Server

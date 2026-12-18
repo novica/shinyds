@@ -195,9 +195,11 @@ ds_search <- function(
 #' With `variant = "secondary"` the group gets a tinted background and the
 #' selected button is shown as a light raised segment instead; the buttons'
 #' own `data-variant` then has no effect. The group gets
-#' `focusgroup = "radiogroup"`, so the Designsystemet web bundle gives it radio
-#' semantics and arrow-key navigation. `aria-pressed` on the buttons is still
-#' accepted and converted to `aria-checked`.
+#' `role = "radiogroup"` and `focusgroup = "radiogroup"` (arrow-key navigation
+#' from the Designsystemet web bundle), and each button without a role gets
+#' `role = "radio"`. Buttons without `aria-checked` get `"false"`;
+#' `aria-pressed` on the buttons is still accepted and converted to
+#' `aria-checked`.
 #'
 #' @param inputId The input slot for Shiny reactivity
 #' @param ... Toggle buttons
@@ -237,27 +239,48 @@ ds_toggle_group <- function(
       class = .ds_classes("ds-toggle-group", class),
       `data-size` = size,
       `data-variant` = variant,
+      role = "radiogroup",
       focusgroup = "radiogroup",
       `aria-label` = label,
       ...
     )
   )
 
+  # Give the buttons radio semantics in the markup, so screen readers get them
+  # before the web bundle's focusgroup polyfill runs (it adds roles only on
+  # focus, and not at all where focusgroup is native). The CSS marks the
+  # selected button with aria-checked, so convert legacy aria-pressed too.
+  tag <- htmltools::tagQuery(tag)$
+    children("button")$
+    each(function(el, i) {
+      checked <- htmltools::tagGetAttribute(el, "aria-checked") %||%
+        htmltools::tagGetAttribute(el, "aria-pressed") %||%
+        "false"
+      drop <- names(el$attribs) %in% c("aria-checked", "aria-pressed")
+      el$attribs <- el$attribs[!drop]
+      if (is.null(htmltools::tagGetAttribute(el, "role"))) {
+        el$attribs$role <- "radio"
+      }
+      el$attribs$`aria-checked` <- checked
+    })$
+    allTags()
+
   # Reactivity via Shiny.setInputValue rather than InputBinding, because the
   # @digdir/designsystemet-web behaviour module also operates on this element
-  # and conflicts with binding-based approaches. The CSS marks the selected
-  # button with aria-checked, so convert any legacy aria-pressed first.
+  # and conflicts with binding-based approaches. Report the initial value now
+  # if the session is already up (renderUI/insertUI), else once it starts.
   script <- htmltools::tags$script(htmltools::HTML(sprintf(
-    '$(document).one("shiny:sessioninitialized", function() {
-       $("#%1$s button[aria-pressed]").each(function() {
-         if (!this.hasAttribute("aria-checked")) {
-           this.setAttribute("aria-checked", this.getAttribute("aria-pressed"));
-         }
-         this.removeAttribute("aria-pressed");
-       });
-       var btn = document.querySelector("#%1$s [aria-checked=\'true\']");
-       if (btn) Shiny.setInputValue("%1$s", btn.value || btn.textContent.trim());
-     });
+    '(function() {
+       function report() {
+         var btn = document.querySelector("#%1$s [aria-checked=\'true\']");
+         if (btn) Shiny.setInputValue("%1$s", btn.value || btn.textContent.trim());
+       }
+       if (window.Shiny && Shiny.shinyapp && Shiny.shinyapp.isConnected()) {
+         report();
+       } else {
+         $(document).one("shiny:sessioninitialized", report);
+       }
+     })();
      $(document).on("click", "#%1$s button", function() {
        $("#%1$s button").attr("aria-checked", "false");
        $(this).attr("aria-checked", "true");
