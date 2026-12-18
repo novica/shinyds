@@ -98,6 +98,49 @@ test_that("toggle group reports its pre-selected value on load", {
   expect_equal(app$get_value(input = "view_mode"), "list")
 })
 
+test_that("toggle group exposes radio roles before any focus", {
+  app <- new_app("toggle-roles")
+  withr::defer(app$stop())
+  app$wait_for_idle()
+
+  # The focusgroup polyfill only adds roles on focus; they must be in the
+  # markup from the start.
+  expect_equal(
+    app$get_js('document.getElementById("view_mode").getAttribute("role")'),
+    "radiogroup"
+  )
+  roles <- app$get_js(
+    'Array.from(document.querySelectorAll("#view_mode button"))
+       .map(b => b.getAttribute("role")).join(",")'
+  )
+  expect_match(roles, "^radio(,radio)*$")
+})
+
+test_that("toggle group added by renderUI reports its value and roles", {
+  # Inserted after connect, so the script reports the initial value at once
+  # instead of waiting for shiny:sessioninitialized, which has already fired.
+  app <- shinytest2::AppDriver$new(
+    test_path("apps/toggle-renderui"),
+    name = "toggle-renderui",
+    load_timeout = 20000,
+    timeout = 10000
+  )
+  withr::defer(app$stop())
+  app$wait_for_idle()
+
+  expect_equal(app$get_value(input = "dyn_mode"), "grid")
+  expect_equal(
+    app$get_js('document.getElementById("dyn_mode").getAttribute("role")'),
+    "radiogroup"
+  )
+  attrs <- app$get_js(
+    'Array.from(document.querySelectorAll("#dyn_mode button"))
+       .map(b => [b.getAttribute("role"), b.getAttribute("aria-checked"),
+                  b.hasAttribute("aria-pressed")].join(":")).join(",")'
+  )
+  expect_equal(attrs, "radio:false:false,radio:true:false")
+})
+
 test_that("clicking a toggle button moves aria-checked and updates the value", {
   app <- new_app("toggle-click")
   withr::defer(app$stop())

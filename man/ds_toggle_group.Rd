@@ -43,9 +43,11 @@ others with \code{aria-checked = "false"}; the selected button is then filled.
 With \code{variant = "secondary"} the group gets a tinted background and the
 selected button is shown as a light raised segment instead; the buttons'
 own \code{data-variant} then has no effect. The group gets
-\code{focusgroup = "radiogroup"}, so the Designsystemet web bundle gives it radio
-semantics and arrow-key navigation. \code{aria-pressed} on the buttons is still
-accepted and converted to \code{aria-checked}.
+\code{role = "radiogroup"} and \code{focusgroup = "radiogroup"} (arrow-key navigation
+from the Designsystemet web bundle), and each button without a role gets
+\code{role = "radio"}. Buttons without \code{aria-checked} get \code{"false"};
+\code{aria-pressed} on the buttons is still accepted and converted to
+\code{aria-checked}.
 }
 \examples{
 \dontrun{
