@@ -250,20 +250,17 @@ ds_toggle_group <- function(
   # before the web bundle's focusgroup polyfill runs (it adds roles only on
   # focus, and not at all where focusgroup is native). The CSS marks the
   # selected button with aria-checked, so convert legacy aria-pressed too.
-  tag <- htmltools::tagQuery(tag)$
-    children("button")$
-    each(function(el, i) {
-      checked <- htmltools::tagGetAttribute(el, "aria-checked") %||%
-        htmltools::tagGetAttribute(el, "aria-pressed") %||%
-        "false"
-      drop <- names(el$attribs) %in% c("aria-checked", "aria-pressed")
-      el$attribs <- el$attribs[!drop]
-      if (is.null(htmltools::tagGetAttribute(el, "role"))) {
-        el$attribs$role <- "radio"
-      }
-      el$attribs$`aria-checked` <- checked
-    })$
-    allTags()
+  tag <- htmltools::tagQuery(tag)$children("button")$each(function(el, i) {
+    checked <- htmltools::tagGetAttribute(el, "aria-checked") %||%
+      htmltools::tagGetAttribute(el, "aria-pressed") %||%
+      "false"
+    drop <- names(el$attribs) %in% c("aria-checked", "aria-pressed")
+    el$attribs <- el$attribs[!drop]
+    if (is.null(htmltools::tagGetAttribute(el, "role"))) {
+      el$attribs$role <- "radio"
+    }
+    el$attribs$`aria-checked` <- checked
+  })$allTags()
 
   # Reactivity via Shiny.setInputValue rather than InputBinding, because the
   # @digdir/designsystemet-web behaviour module also operates on this element
