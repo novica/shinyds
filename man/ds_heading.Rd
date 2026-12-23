@@ -11,7 +11,9 @@ ds_heading(..., level = 2, size = NULL, class = NULL)
 
 \item{level}{Heading level (1-6)}
 
-\item{size}{Size variant ("2xs", "xs", "sm", "md", "lg", "xl", "2xl")}
+\item{size}{Size variant ("2xs", "xs", "sm", "md", "lg", "xl", "2xl"). On a
+Bootstrap page (bslib, \code{fluidPage()}), Bootstrap's heading sizes override
+it; see \code{vignette("getting-started", package = "shinyds")}.}
 
 \item{class}{Additional CSS classes}
 }

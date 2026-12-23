@@ -4,7 +4,9 @@
 #'
 #' @param ... Heading content
 #' @param level Heading level (1-6)
-#' @param size Size variant ("2xs", "xs", "sm", "md", "lg", "xl", "2xl")
+#' @param size Size variant ("2xs", "xs", "sm", "md", "lg", "xl", "2xl"). On a
+#'   Bootstrap page (bslib, `fluidPage()`), Bootstrap's heading sizes override
+#'   it; see `vignette("getting-started", package = "shinyds")`.
 #' @param class Additional CSS classes
 #'
 #' @return A Shiny tag object

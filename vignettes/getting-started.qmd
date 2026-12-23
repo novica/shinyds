@@ -601,7 +601,7 @@ observeEvent(input$btn_confirm, {
 
 ## Using bslib layout primitives
 
-Because `shinyds` components are plain HTML tags, they compose naturally with `bslib` layout
+Because `shinyds` components are plain HTML tags, they work with `bslib` layout
 functions:
 
 ```{r}
@@ -637,6 +637,27 @@ ui <- bslib::page_fluid(
 
 Use `bslib::layout_columns()` for equal-width column grids, and
 `bslib::layout_column_wrap(width = "220px")` for auto-fitting responsive grids.
+
+### What Bootstrap changes
+
+On a bslib (or `fluidPage()`) page, Bootstrap's CSS still applies to the bare elements inside
+components, and it wins over Designsystemet's: Designsystemet puts its CSS in cascade layers,
+and Bootstrap's unlayered rules beat layered ones whatever their specificity. Compared with a
+page without Bootstrap:
+
+| Component | Without Bootstrap | With bslib |
+|---|---|---|
+| All text | 18px base size | 16px base size |
+| `ds_heading()` | `size` sets the size | Bootstrap's heading sizes, weights and margins win |
+| `ds_paragraph()`, `ds_list()` | No outer margins | Bootstrap's margins and list indent |
+| `ds_link()`, `ds_divider()` | Designsystemet colours | Bootstrap's link colour; faint, widely spaced rule |
+| Legend of `ds_radio_group()`, `ds_fieldset()` | Body text size | Larger, floated, full width |
+| `ds_table()` | Row borders | No row borders |
+| `ds_button()` | Rounded corners | Square corners |
+
+The page font also comes from bslib, so `bs_theme(base_font = )` keeps working.
+
+### Without Bootstrap
 
 bslib is optional. A UI built with `tagList()` loads no Bootstrap, so the page is styled by
 Designsystemet alone, and plain CSS grid or flexbox does the layout:

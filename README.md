@@ -93,7 +93,7 @@ Five example apps are bundled with the package:
 
 ## What's included
 
-`shinyds` covers the full Designsystemet component set: form controls (button, input, checkbox, radio, select, textarea, search, suggestion), layout (card, table, tabs, pagination), typography (heading, paragraph, link, list), and feedback (alert, badge, spinner, skeleton). Components compose naturally with `bslib` layout functions.
+`shinyds` covers the full Designsystemet component set: form controls (button, input, checkbox, radio, select, textarea, search, suggestion), layout (card, table, tabs, pagination), typography (heading, paragraph, link, list), and feedback (alert, badge, spinner, skeleton). Components work with `bslib` layout functions, but Bootstrap's own CSS overrides part of Designsystemet's styling there: smaller base text, heading sizes, spacing, legends, table borders and button corners. A UI built with `tagList()` loads no Bootstrap and renders the components exactly as Designsystemet intends; see the `layout` example.
 
 ## shinyds or shinyreact?
 
