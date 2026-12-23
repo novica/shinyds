@@ -28,6 +28,21 @@ A tagList containing the dependencies
 Include this function in your UI to load all necessary Designsystemet
 CSS and JavaScript dependencies, including the theme.
 }
+\details{
+Components inherit their font from \verb{<body>}, and the component CSS sets
+none there. On a page without a framework (a plain \code{tagList()} UI),
+\code{use_designsystemet()} sets it to the theme's \code{--ds-font-family}, as the
+Designsystemet setup guide asks of every app. A page framework's font
+always takes precedence: \code{bslib} and \code{fluidPage()} apps keep Bootstrap's
+font, or the one set with \code{bslib::bs_theme(base_font = )}. To use the
+Designsystemet font there, pass it to \code{bs_theme()}, e.g.
+\code{bslib::bs_theme(base_font = "Inter")}.
+
+The font itself (Inter in the default theme) is not loaded: if the browser
+does not have it, the page falls back to its default sans-serif font. To
+load Inter, add the \verb{<link>} from
+\url{https://designsystemet.no/en/fundamentals/code/setup} to the page head.
+}
 \section{Custom themes}{
 
 Designsystemet lets organisations generate their own theme

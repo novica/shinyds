@@ -17,6 +17,16 @@ test_that("use_designsystemet returns tagList with dependencies", {
   expect_s3_class(result, "shiny.tag.list")
 })
 
+test_that("use_designsystemet sets a page font that frameworks override", {
+  html <- as.character(use_designsystemet())
+
+  expect_match(
+    html,
+    ":where(body) { font-family: var(--ds-font-family), sans-serif;",
+    fixed = TRUE
+  )
+})
+
 dep_names <- function(x) {
   vapply(htmltools::findDependencies(x), `[[`, "", "name")
 }
