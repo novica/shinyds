@@ -638,6 +638,26 @@ ui <- bslib::page_fluid(
 Use `bslib::layout_columns()` for equal-width column grids, and
 `bslib::layout_column_wrap(width = "220px")` for auto-fitting responsive grids.
 
+bslib is optional. A UI built with `tagList()` loads no Bootstrap, so the page is styled by
+Designsystemet alone, and plain CSS grid or flexbox does the layout:
+
+```{r}
+#| eval: false
+ui <- tagList(
+  use_designsystemet(),
+  tags$style(HTML("
+    .app { display: grid; grid-template-columns: 18rem 1fr; gap: var(--ds-size-6); }
+  ")),
+  tags$div(
+    class = "app",
+    tags$aside(ds_checkbox("opt", label = "An option")),
+    tags$main(ds_heading("Content", level = 1))
+  )
+)
+```
+
+The `layout` example app builds a full dashboard this way.
+
 ## Running the example apps
 
 ```{r}
@@ -650,6 +670,9 @@ shiny::runApp(system.file("examples/faithful", package = "shinyds"))
 
 # Full component reference
 shiny::runApp(system.file("examples/showcase", package = "shinyds"))
+
+# Dashboard laid out with plain CSS grid, without Bootstrap or bslib
+shiny::runApp(system.file("examples/layout", package = "shinyds"))
 ```
 
 ## Next steps

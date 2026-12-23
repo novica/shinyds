@@ -100,6 +100,7 @@ shiny::runApp(system.file("examples/basic",    package = "shinyds"))
 shiny::runApp(system.file("examples/faithful", package = "shinyds"))
 shiny::runApp(system.file("examples/showcase", package = "shinyds"))
 shiny::runApp(system.file("examples/custom-theme", package = "shinyds"))
+shiny::runApp(system.file("examples/layout",   package = "shinyds"))
 ```
 
 Verify components render correctly and Shiny inputs report values.

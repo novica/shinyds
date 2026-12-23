@@ -81,14 +81,15 @@ shinyApp(ui, server)
 
 ## Example apps
 
-Four example apps are bundled with the package:
+Five example apps are bundled with the package:
 
 | App | Description | Run |
 |---|---|---|
-| `basic` | Minimal contact form — button, text inputs, checkbox, reactive output | `shiny::runApp(system.file("examples/basic", package = "shinyds"))` |
+| `basic` | Minimal contact form — button, text inputs, checkbox, reactive output; no Bootstrap | `shiny::runApp(system.file("examples/basic", package = "shinyds"))` |
 | `faithful` | Old Faithful data explorer — tabs, sidebar, plot, table | `shiny::runApp(system.file("examples/faithful", package = "shinyds"))` |
 | `showcase` | Full component reference with live reactive values | `shiny::runApp(system.file("examples/showcase", package = "shinyds"))` |
 | `custom-theme` | Demo pink theme generated with the Designsystemet CLI, loaded with `use_designsystemet(theme = )` | `shiny::runApp(system.file("examples/custom-theme", package = "shinyds"))` |
+| `layout` | Dashboard laid out with plain CSS grid — header, sidebar, responsive cards; no Bootstrap or bslib | `shiny::runApp(system.file("examples/layout", package = "shinyds"))` |
 
 ## What's included
 
