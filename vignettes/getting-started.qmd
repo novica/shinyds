@@ -686,7 +686,7 @@ The `layout` example app builds a full dashboard this way.
 # Minimal form example
 shiny::runApp(system.file("examples/basic", package = "shinyds"))
 
-# Data visualisation with tabs and layout_sidebar
+# Dashboard laid out with bslib (page_sidebar, layout_column_wrap)
 shiny::runApp(system.file("examples/faithful", package = "shinyds"))
 
 # Full component reference

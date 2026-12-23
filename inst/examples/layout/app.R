@@ -6,6 +6,8 @@
 # The UI is a tagList(), so no Bootstrap is loaded; spacing and colours come
 # from Designsystemet tokens (--ds-size-*, --ds-color-*). Below 48rem the
 # sidebar moves above the content and the cards wrap.
+#
+# The `faithful` example is the same dashboard laid out with bslib.
 
 library(shiny)
 library(shinyds)
