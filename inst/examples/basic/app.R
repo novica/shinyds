@@ -1,11 +1,14 @@
 # Basic Designsystemet Shiny Example
 # Run with: shiny::runApp(system.file("examples/basic", package = "shinyds"))
+#
+# The UI is a plain tagList() rather than a page function such as
+# fluidPage() or bslib::page_fluid(), so no Bootstrap is loaded and the page
+# is styled by Designsystemet alone.
 
 library(shiny)
-library(bslib)
 library(shinyds)
 
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
 
   tags$div(
