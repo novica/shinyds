@@ -71,16 +71,14 @@ A demo theme generated this way ships with the package; see the
 }
 
 \examples{
-\dontshow{if (requireNamespace("bslib", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-ui <- bslib::page_fluid(
+ui <- shiny::tagList(
   use_designsystemet(),
   ds_button("Click me", inputId = "btn")
 )
 
 # With a custom theme in www/my-theme.css that defines a colour "brand"
-ui <- bslib::page_fluid(
+ui <- shiny::tagList(
   use_designsystemet(theme = "my-theme.css"),
   ds_button("Click me", inputId = "btn", `data-color` = "brand")
 )
-\dontshow{\}) # examplesIf}
 }

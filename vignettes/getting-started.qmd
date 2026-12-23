@@ -42,10 +42,9 @@ activates the design token colour scheme.
 ```{r}
 #| eval: false
 library(shiny)
-library(bslib)
 library(shinyds)
 
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
 
   ds_heading("Hello Designsystemet!", level = 1),
@@ -68,8 +67,11 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-`bslib::page_fluid()` is the recommended page function — it provides Bootstrap 5 and works
-cleanly alongside Designsystemet's own CSS tokens.
+A plain `tagList()` is the recommended page: it loads no Bootstrap, so the components look
+exactly as Designsystemet intends, and plain CSS grid or flexbox does the layout. bslib page
+functions such as `bslib::page_fluid()` work too, and suit existing bslib apps, but Bootstrap's
+CSS then overrides part of Designsystemet's styling; see
+[What Bootstrap changes](#what-bootstrap-changes).
 
 ## Theming
 
@@ -78,7 +80,7 @@ spacing without writing CSS manually:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   ds_theme(
     color          = "brand1",       # global color context
@@ -121,7 +123,7 @@ only that file.
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(theme = "my-theme.css"),
   ds_button("Save", inputId = "save", `data-color` = "brand")
 )
@@ -283,7 +285,7 @@ conditionally from the server:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   uiOutput("error_summary"),
   ds_field(
@@ -435,7 +437,7 @@ directly to the main content:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   ds_skip_link("Skip to main content", href = "#main"),
   # ... navigation ...

@@ -36,10 +36,9 @@ submitted to CRAN. Install from GitHub to get the latest Designsystemet version.
 
 ```r
 library(shiny)
-library(bslib)
 library(shinyds)
 
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   ds_heading("Hello Designsystemet!", level = 1),
   ds_field(
@@ -59,6 +58,8 @@ server <- function(input, output, session) {
 
 shinyApp(ui, server)
 ```
+
+The UI is a plain `tagList()`, so no Bootstrap is loaded and the components look exactly as Designsystemet intends. bslib page functions such as `bslib::page_fluid()` work too, but Bootstrap's CSS then overrides part of Designsystemet's styling; see "What Bootstrap changes" in `vignette("getting-started", package = "shinyds")`.
 
 ### Demo
 

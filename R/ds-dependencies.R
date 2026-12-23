@@ -106,14 +106,14 @@ ds_dependencies <- function() {
 #' @return A tagList containing the dependencies
 #' @export
 #'
-#' @examplesIf requireNamespace("bslib", quietly = TRUE)
-#' ui <- bslib::page_fluid(
+#' @examples
+#' ui <- shiny::tagList(
 #'   use_designsystemet(),
 #'   ds_button("Click me", inputId = "btn")
 #' )
 #'
 #' # With a custom theme in www/my-theme.css that defines a colour "brand"
-#' ui <- bslib::page_fluid(
+#' ui <- shiny::tagList(
 #'   use_designsystemet(theme = "my-theme.css"),
 #'   ds_button("Click me", inputId = "btn", `data-color` = "brand")
 #' )
@@ -197,8 +197,8 @@ use_designsystemet <- function(color_scheme = "light", theme = NULL) {
 #'   set `data-color` on `<html>`.
 #' @export
 #'
-#' @examplesIf requireNamespace("bslib", quietly = TRUE)
-#' ui <- bslib::page_fluid(
+#' @examples
+#' ui <- shiny::tagList(
 #'   use_designsystemet(),
 #'   ds_theme(color = "brand1", border_radius = "2px", button_padding = "0.3rem 0.8rem"),
 #'   ds_button("Click me", inputId = "btn")
