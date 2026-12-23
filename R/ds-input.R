@@ -144,7 +144,7 @@ ds_checkbox <- function(
     )
   )
 
-  tag <- htmltools::tagList(input_el, label_el)
+  tag <- htmltools::tags$div(class = "ds-field", input_el, label_el)
   htmltools::attachDependencies(tag, ds_dependencies())
 }
 
@@ -202,7 +202,7 @@ ds_radio <- function(
     )
   )
 
-  htmltools::tagList(input_el, label_el)
+  htmltools::tags$div(class = "ds-field", input_el, label_el)
 }
 
 #' Radio Group Component

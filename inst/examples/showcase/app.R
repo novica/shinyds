@@ -256,14 +256,11 @@ ui <- bslib::page_fluid(
                 list("ds_checkbox()", "ds_radio_group()"),
                 bslib::layout_column_wrap(
                   width = "180px",
-                  tags$div(
-                    ds_label("Checkbox"),
-                    tags$div(
-                      style = "margin-top:0.25rem;",
-                      ds_checkbox("chk1", label = "Option A"),
-                      ds_checkbox("chk2", label = "Option B", value = TRUE),
-                      ds_checkbox("chk3", label = "Disabled", disabled = TRUE)
-                    )
+                  ds_fieldset(
+                    legend = "Checkbox",
+                    ds_checkbox("chk1", label = "Option A"),
+                    ds_checkbox("chk2", label = "Option B", value = TRUE),
+                    ds_checkbox("chk3", label = "Disabled", disabled = TRUE)
                   ),
                   ds_radio_group(
                     "radio_grp",
