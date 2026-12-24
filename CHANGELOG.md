@@ -1,3 +1,10 @@
+## [0.8.2](https://github.com/novica/shinyds/compare/v0.8.1...v0.8.2) (2026-12-24)
+
+
+### Bug fixes
+
+* set mobile viewport on pages without Bootstrap ([#105](https://github.com/novica/shinyds/issues/105)) ([5ba200f](https://github.com/novica/shinyds/commit/5ba200f7908ba41c5860f59e1ec5f486c814bea6))
+
 ## [0.8.1](https://github.com/novica/shinyds/compare/v0.8.0...v0.8.1) (2026-12-24)
 
 
