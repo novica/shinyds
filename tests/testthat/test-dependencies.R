@@ -27,6 +27,16 @@ test_that("use_designsystemet sets a page font that frameworks override", {
   )
 })
 
+test_that("use_designsystemet sets the viewport for mobile browsers", {
+  head <- as.character(htmltools::renderTags(use_designsystemet())$head)
+
+  expect_match(
+    head,
+    '<meta name="viewport" content="width=device-width, initial-scale=1"/>',
+    fixed = TRUE
+  )
+})
+
 dep_names <- function(x) {
   vapply(htmltools::findDependencies(x), `[[`, "", "name")
 }

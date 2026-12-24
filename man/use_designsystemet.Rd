@@ -42,6 +42,10 @@ The font itself (Inter in the default theme) is not loaded: if the browser
 does not have it, the page falls back to its default sans-serif font. To
 load Inter, add the \verb{<link>} from
 \url{https://designsystemet.no/en/fundamentals/code/setup} to the page head.
+
+It also adds a \verb{<meta name="viewport">} tag, so that pages without a
+framework use the device width on phones instead of a zoomed-out desktop
+layout.
 }
 \section{Custom themes}{
 
