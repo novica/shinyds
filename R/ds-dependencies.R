@@ -49,6 +49,20 @@ ds_dependencies <- function() {
 #' Include this function in your UI to load all necessary Designsystemet
 #' CSS and JavaScript dependencies, including the theme.
 #'
+#' Components inherit their font from `<body>`, and the component CSS sets
+#' none there. On a page without a framework (a plain `tagList()` UI),
+#' `use_designsystemet()` sets it to the theme's `--ds-font-family`, as the
+#' Designsystemet setup guide asks of every app. A page framework's font
+#' always takes precedence: `bslib` and `fluidPage()` apps keep Bootstrap's
+#' font, or the one set with `bslib::bs_theme(base_font = )`. To use the
+#' Designsystemet font there, pass it to `bs_theme()`, e.g.
+#' `bslib::bs_theme(base_font = "Inter")`.
+#'
+#' The font itself (Inter in the default theme) is not loaded: if the browser
+#' does not have it, the page falls back to its default sans-serif font. To
+#' load Inter, add the `<link>` from
+#' <https://designsystemet.no/en/fundamentals/code/setup> to the page head.
+#'
 #' @section Custom themes:
 #' Designsystemet lets organisations generate their own theme
 #' (<https://designsystemet.no/en/fundamentals/start-here/own-theme>), a
@@ -92,14 +106,14 @@ ds_dependencies <- function() {
 #' @return A tagList containing the dependencies
 #' @export
 #'
-#' @examplesIf requireNamespace("bslib", quietly = TRUE)
-#' ui <- bslib::page_fluid(
+#' @examples
+#' ui <- shiny::tagList(
 #'   use_designsystemet(),
 #'   ds_button("Click me", inputId = "btn")
 #' )
 #'
 #' # With a custom theme in www/my-theme.css that defines a colour "brand"
-#' ui <- bslib::page_fluid(
+#' ui <- shiny::tagList(
 #'   use_designsystemet(theme = "my-theme.css"),
 #'   ds_button("Click me", inputId = "btn", `data-color` = "brand")
 #' )
@@ -107,6 +121,11 @@ use_designsystemet <- function(color_scheme = "light", theme = NULL) {
   htmltools::tagList(
     .ds_theme_dependency(theme),
     ds_dependencies(),
+    # :where() gives the rule zero specificity, so a page framework's body
+    # font (Bootstrap, bs_theme()) wins wherever it is loaded.
+    htmltools::tags$style(htmltools::HTML(
+      ":where(body) { font-family: var(--ds-font-family), sans-serif; font-feature-settings: 'cv05' 1; }"
+    )),
     htmltools::tags$script(htmltools::HTML(sprintf(
       'document.documentElement.setAttribute("data-color-scheme", "%s");',
       color_scheme
@@ -178,8 +197,8 @@ use_designsystemet <- function(color_scheme = "light", theme = NULL) {
 #'   set `data-color` on `<html>`.
 #' @export
 #'
-#' @examplesIf requireNamespace("bslib", quietly = TRUE)
-#' ui <- bslib::page_fluid(
+#' @examples
+#' ui <- shiny::tagList(
 #'   use_designsystemet(),
 #'   ds_theme(color = "brand1", border_radius = "2px", button_padding = "0.3rem 0.8rem"),
 #'   ds_button("Click me", inputId = "btn")

@@ -192,8 +192,8 @@ is no code generator. The short version:
 4. Bump `.ds_version` in `R/ds-dependencies.R`, the README badge, and the "Current bundled
    version" line in `UPDATING.md`. Do not touch `Version:` in `DESCRIPTION` (release-please owns it)
 5. Rebuild and re-run `devtools::test()` / `NOT_CRAN=true devtools::test()` / `devtools::check()`,
-   and smoke-test all four example apps (`examples/basic`, `examples/faithful`, `examples/showcase`,
-   `examples/custom-theme`)
+   and smoke-test all five example apps (`examples/basic`, `examples/faithful`, `examples/showcase`,
+   `examples/custom-theme`, `examples/layout`)
    with shinytest2 screenshots — visually confirm styling didn't regress, and check
    `app$get_logs()` for console errors.
 

@@ -42,10 +42,9 @@ activates the design token colour scheme.
 ```{r}
 #| eval: false
 library(shiny)
-library(bslib)
 library(shinyds)
 
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
 
   ds_heading("Hello Designsystemet!", level = 1),
@@ -68,8 +67,11 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-`bslib::page_fluid()` is the recommended page function — it provides Bootstrap 5 and works
-cleanly alongside Designsystemet's own CSS tokens.
+A plain `tagList()` is the recommended page: it loads no Bootstrap, so the components look
+exactly as Designsystemet intends, and plain CSS grid or flexbox does the layout. bslib page
+functions such as `bslib::page_fluid()` work too, and suit existing bslib apps, but Bootstrap's
+CSS then overrides part of Designsystemet's styling; see
+[What Bootstrap changes](#what-bootstrap-changes).
 
 ## Theming
 
@@ -78,7 +80,7 @@ spacing without writing CSS manually:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   ds_theme(
     color          = "brand1",       # global color context
@@ -121,7 +123,7 @@ only that file.
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(theme = "my-theme.css"),
   ds_button("Save", inputId = "save", `data-color` = "brand")
 )
@@ -283,7 +285,7 @@ conditionally from the server:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   uiOutput("error_summary"),
   ds_field(
@@ -435,7 +437,7 @@ directly to the main content:
 
 ```{r}
 #| eval: false
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(),
   ds_skip_link("Skip to main content", href = "#main"),
   # ... navigation ...
@@ -601,7 +603,7 @@ observeEvent(input$btn_confirm, {
 
 ## Using bslib layout primitives
 
-Because `shinyds` components are plain HTML tags, they compose naturally with `bslib` layout
+Because `shinyds` components are plain HTML tags, they work with `bslib` layout
 functions:
 
 ```{r}
@@ -638,6 +640,47 @@ ui <- bslib::page_fluid(
 Use `bslib::layout_columns()` for equal-width column grids, and
 `bslib::layout_column_wrap(width = "220px")` for auto-fitting responsive grids.
 
+### What Bootstrap changes
+
+On a bslib (or `fluidPage()`) page, Bootstrap's CSS still applies to the bare elements inside
+components, and it wins over Designsystemet's: Designsystemet puts its CSS in cascade layers,
+and Bootstrap's unlayered rules beat layered ones whatever their specificity. Compared with a
+page without Bootstrap:
+
+| Component | Without Bootstrap | With bslib |
+|---|---|---|
+| All text | 18px base size | 16px base size |
+| `ds_heading()` | `size` sets the size | Bootstrap's heading sizes, weights and margins win |
+| `ds_paragraph()`, `ds_list()` | No outer margins | Bootstrap's margins and list indent |
+| `ds_link()`, `ds_divider()` | Designsystemet colours | Bootstrap's link colour; faint, widely spaced rule |
+| Legend of `ds_radio_group()`, `ds_fieldset()` | Body text size | Larger, floated, full width |
+| `ds_table()` | Row borders | No row borders |
+| `ds_button()` | Rounded corners | Square corners |
+
+The page font also comes from bslib, so `bs_theme(base_font = )` keeps working.
+
+### Without Bootstrap
+
+bslib is optional. A UI built with `tagList()` loads no Bootstrap, so the page is styled by
+Designsystemet alone, and plain CSS grid or flexbox does the layout:
+
+```{r}
+#| eval: false
+ui <- tagList(
+  use_designsystemet(),
+  tags$style(HTML("
+    .app { display: grid; grid-template-columns: 18rem 1fr; gap: var(--ds-size-6); }
+  ")),
+  tags$div(
+    class = "app",
+    tags$aside(ds_checkbox("opt", label = "An option")),
+    tags$main(ds_heading("Content", level = 1))
+  )
+)
+```
+
+The `layout` example app builds a full dashboard this way.
+
 ## Running the example apps
 
 ```{r}
@@ -645,11 +688,14 @@ Use `bslib::layout_columns()` for equal-width column grids, and
 # Minimal form example
 shiny::runApp(system.file("examples/basic", package = "shinyds"))
 
-# Data visualisation with tabs and layout_sidebar
+# Dashboard laid out with bslib (page_sidebar, layout_column_wrap)
 shiny::runApp(system.file("examples/faithful", package = "shinyds"))
 
 # Full component reference
 shiny::runApp(system.file("examples/showcase", package = "shinyds"))
+
+# Dashboard laid out with plain CSS grid, without Bootstrap or bslib
+shiny::runApp(system.file("examples/layout", package = "shinyds"))
 ```
 
 ## Next steps

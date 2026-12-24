@@ -13,12 +13,15 @@
 #
 # Like any static file in www/, the theme is referenced by its path within
 # www/: "pink.css", not "www/pink.css".
+#
+# Start it with runApp() on this folder (or RStudio's "Run App" button), not
+# by running the lines in the console: www/ is only served for an app folder,
+# so pink.css would 404 and the page would have no theme.
 
 library(shiny)
-library(bslib)
 library(shinyds)
 
-ui <- bslib::page_fluid(
+ui <- tagList(
   use_designsystemet(theme = "pink.css"),
 
   tags$div(

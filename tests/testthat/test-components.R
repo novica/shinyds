@@ -73,12 +73,38 @@ test_that("ds_input type validation works", {
   expect_equal(email_input$attribs$type, "email")
 })
 
-test_that("ds_checkbox creates correct HTML structure", {
+test_that("ds_checkbox wraps its input and label in a ds-field", {
   cb <- ds_checkbox("test_cb", label = "Accept terms")
 
-  # Should return a tagList with input and label
+  expect_s3_class(cb, "shiny.tag")
+  expect_equal(cb$name, "div")
+  expect_equal(cb$attribs$class, "ds-field")
+  expect_match(
+    as.character(cb),
+    '<input id="test_cb" name="test_cb" class="ds-input ds-shiny-input" type="checkbox"/>\n  <label for="test_cb">Accept terms</label>',
+    fixed = TRUE
+  )
+})
 
-  expect_s3_class(cb, "shiny.tag.list")
+test_that("ds_radio_group wraps each radio and its label in a ds-field", {
+  grp <- ds_radio_group(
+    "test_grp_field",
+    label = "Pick one",
+    choices = c("A" = "a", "B" = "b")
+  )
+  fields <- Filter(
+    function(x) inherits(x, "shiny.tag") && identical(x$name, "div"),
+    grp$children
+  )
+
+  expect_length(fields, 2)
+  for (field in fields) {
+    expect_equal(field$attribs$class, "ds-field")
+    expect_equal(
+      vapply(field$children, `[[`, "", "name"),
+      c("input", "label")
+    )
+  }
 })
 
 test_that("ds_select creates correct HTML structure", {
