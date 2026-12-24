@@ -1,3 +1,11 @@
+## [0.8.1](https://github.com/novica/shinyds/compare/v0.8.0...v0.8.1) (2026-12-24)
+
+
+### Bug fixes
+
+* expose toggle group radio roles in markup ([#102](https://github.com/novica/shinyds/issues/102)) ([0a2de47](https://github.com/novica/shinyds/commit/0a2de478d476d522c2cb4ea79a8a19370c5604f2))
+* page font and checkbox layout without Bootstrap; add layout example ([#103](https://github.com/novica/shinyds/issues/103)) ([a6028d8](https://github.com/novica/shinyds/commit/a6028d896b4427b55c089b780fd51a433c8eb085))
+
 ## [0.8.0](https://github.com/novica/shinyds/compare/v0.7.3...v0.8.0) (2026-12-17)
 
 
