@@ -63,6 +63,10 @@ ds_dependencies <- function() {
 #' load Inter, add the `<link>` from
 #' <https://designsystemet.no/en/fundamentals/code/setup> to the page head.
 #'
+#' It also adds a `<meta name="viewport">` tag, so that pages without a
+#' framework use the device width on phones instead of a zoomed-out desktop
+#' layout.
+#'
 #' @section Custom themes:
 #' Designsystemet lets organisations generate their own theme
 #' (<https://designsystemet.no/en/fundamentals/start-here/own-theme>), a
@@ -121,6 +125,12 @@ use_designsystemet <- function(color_scheme = "light", theme = NULL) {
   htmltools::tagList(
     .ds_theme_dependency(theme),
     ds_dependencies(),
+    # Shiny's page template has no viewport tag; without one, phones lay the
+    # page out at desktop width.
+    htmltools::tags$head(htmltools::tags$meta(
+      name = "viewport",
+      content = "width=device-width, initial-scale=1"
+    )),
     # :where() gives the rule zero specificity, so a page framework's body
     # font (Bootstrap, bs_theme()) wins wherever it is loaded.
     htmltools::tags$style(htmltools::HTML(

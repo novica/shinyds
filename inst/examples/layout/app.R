@@ -51,7 +51,7 @@ body { margin: 0; background: var(--ds-color-neutral-background-tinted); }
 }
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
   gap: var(--ds-size-4);
 }
 
